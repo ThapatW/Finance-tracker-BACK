@@ -25,8 +25,23 @@ public class TransactionController {
 
     @PostMapping
     public ResponseEntity<Transaction> createTransaction(@RequestBody Transaction transaction) {
-        newTransaction = transactionService.createTransaction();
+        Transaction newTransaction = transactionService.createTransaction(transaction);
          return ResponseEntity.ok(newTransaction);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Transaction> updateTransaction(
+        @PathVariable Long id, 
+        @RequestBody Transaction transaction) 
+        {
+            Transaction updatedTransaction = transactionService.updateTransaction(id, transaction);
+            return ResponseEntity.ok(updatedTransaction);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTransaction(@PathVariable Long id) {
+        transactionService.deleteTransaction(id);
+        return ResponseEntity.noContent().build();
     }
 
 }

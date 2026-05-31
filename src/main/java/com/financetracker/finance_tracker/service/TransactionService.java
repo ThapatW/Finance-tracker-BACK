@@ -19,4 +19,17 @@ public class TransactionService {
         return transactionRepository.findAll();
     }
 
+    public Transaction createTransaction(Transaction transaction) {
+        return transactionRepository.save(transaction);
+    }
+
+    public Transaction updateTransaction(Long  id, Transaction transaction) {
+        transaction.setId(id);
+        return transactionRepository.save(transaction);
+    }
+
+    public void deleteTransaction(Long  id) {
+        transactionRepository.deleteById(id);
+    }
+
 }
